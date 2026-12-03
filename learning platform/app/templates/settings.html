@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block title %}Settings - AI Learning Platform{% endblock %}
+
+{% macro toggle(name, label) %}
+<label class="flex items-center cursor-pointer">
+    <input type="checkbox" name="{{ name }}" {% if user[name] %}checked{% endif %} class="w-5 h-5 text-blue-600">
+    <span class="ml-3 text-gray-700">{{ label }}</span>
+</label>
+{% endmacro %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-8 max-w-2xl">
+    <div class="bg-white rounded-lg shadow p-8">
+        <h1 class="text-3xl font-bold text-gray-800 mb-8">Settings</h1>
+
+        <form method="POST" action="{{ url_for('profile.settings') }}">
+            <!-- Notification Settings -->
+            <div class="border-b border-gray-200 pb-8 mb-8">
+                <h2 class="text-xl font-bold text-gray-800 mb-4">Notification Preferences</h2>
+                <div class="space-y-4">
+                    {{ toggle('notify_new_courses', 'Email notifications for new courses') }}
+                    {{ toggle('notify_reminders', 'Course completion reminders') }}
+                    {{ toggle('notify_weekly', 'Weekly progress summaries') }}
+                </div>
+            </div>
+
+            <!-- Privacy Settings -->
+            <div class="border-b border-gray-200 pb-8 mb-8">
+                <h2 class="text-xl font-bold text-gray-800 mb-4">Privacy Settings</h2>
+                <div class="space-y-4">
+                    {{ toggle('profile_public', 'Show me on the public leaderboard') }}
+                </div>
+            </div>
+
+            <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded-lg font-semibold hover:bg-blue-700 transition mb-8">
+                <i class="fas fa-save mr-2"></i>Save Settings
+            </button>
+        </form>
+
+        <!-- Account Settings -->
+        <div>
+            <h2 class="text-xl font-bold text-gray-800 mb-4">Account</h2>
+            <div class="space-y-4">
+                <a href="{{ url_for('profile.edit_profile') }}" class="block px-4 py-2 bg-slate-700 text-white rounded hover:bg-slate-800 transition text-center font-semibold">
+                    <i class="fas fa-edit mr-2"></i>Edit Profile / Change Password
+                </a>
+
+                <a href="{{ url_for('profile.export_data') }}" class="block px-4 py-2 bg-orange-600 text-white rounded hover:bg-orange-700 transition text-center font-semibold">
+                    <i class="fas fa-download mr-2"></i>Download My Data (JSON)
+                </a>
+
+                <details class="border border-red-200 rounded-lg p-4">
+                    <summary class="cursor-pointer text-red-600 font-semibold"><i class="fas fa-trash mr-2"></i>Delete Account</summary>
+                    <form method="POST" action="{{ url_for('profile.delete_account') }}" class="mt-4 space-y-3"
+                          onsubmit="return confirm('Are you sure? This permanently deletes your account and all progress.');">
+                        <p class="text-sm text-gray-600">This cannot be undone. Enter your password to confirm.</p>
+                        <input type="password" name="password" required placeholder="Your password"
+                               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-400">
+                        <button type="submit" class="w-full px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700 transition font-semibold">
+                            Permanently Delete My Account
+                        </button>
+                    </form>
+                </details>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
